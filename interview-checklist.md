@@ -35,11 +35,22 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
+Module 1 -
+1) FinnacleDesk follows a modular architecture. There are separate componenets for server, handler, etc. Separate componenets make it easier to test, debug and correct whatever errors may have been made.
+Chat page - This is the frontend through which users interact with the system. 
+Server - This receives requests, and handle() in handler.py manages the request flow. 
+Model - The Gemini model generates a response, which is returned to the user.
+These many parts are present as each part is responsible for completing one particular funtionality. This prevents the entire application from becoming dependent on one large block of code.
+
+4) If the model's api or limit fails, retry mechnanism has been implemented using exponential backoff. So, if the first attempt fails, then for one second the application waits then it retires, if the next attempt fails, then it retries after 2 seconds. This way maximum three retries have been implemented.This mechanism gives the API some time to recover instead of repeatedly sending requests immediately.
+
+5) Only made-up or dummy employee data goes to the Gemini model. API keys are stored in the .env file, so they are not exposed in the code. Also, the employee ID is taken from the authenticated request, not from the user's message. This ensures security.
+
+7) The cost and response time of every answer is tracked using token usage and duration. The application records the number of input tokens, output tokens and total tokens used by Gemini. It also records how many seconds the response takes, including the retries.
+LangSmith helps to track the associated API cost. This helps to understand how expensive and time-consuming each response is and identify opportunities to optimise it.
+
+8) My main task was implementing the call_gemini() function in gemini_client.py. I used Kiro to understand the requirements, plan the execution implementation and generate the code requirement and then generate the code. I implemented API calls, retry handling using exponential backoff, token usage tracking and response-time measurement with the help of Kiro. After implementation, I used Kiro and manually also checked test cases to check whether everything was working correctly.
+
+
+
+ 
