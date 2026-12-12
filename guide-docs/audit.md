@@ -107,3 +107,10 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Summary:** Implemented `call_gemini()` in `gemini_client.py` with retry logic using tenacity's `@retry` decorator (3 attempts, exponential backoff), accurate token count extraction and mapping, and total duration measurement including retries. All tests pass: 6/6 unit tests, real API integration via ask.py, and 7/7 system checks via check.py.
 **Files changed:** `gemini_client.py` (function body only)
 **Deliverable:** One function that calls Gemini API, retries on failure, and returns reply with real token counts for LangSmith cost tracking.
+
+
+## Commit, 2026-12-12T09:45:19Z
+**Student said:** "Please commit with the message 'Module 1: the Gemini call'."
+**Done:** Committed with message "Module 1: the Gemini call" (commit 9b17546).
+**Files committed:** gemini_client.py and 7 guide-docs files.
+**Working tree:** Clean.
