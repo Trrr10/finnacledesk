@@ -36,33 +36,43 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 Module 1 -
-1) FinnacleDesk follows a modular architecture. There are separate componenets for server, handler, etc. Separate componenets make it easier to test, debug and correct whatever errors may have been made.
+1.
+FinnacleDesk follows a modular architecture. There are separate componenets for server, handler, etc. Separate componenets make it easier to test, debug and correct whatever errors may have been made.
 Chat page - This is the frontend through which users interact with the system. 
 Server - This receives requests, and handle() in handler.py manages the request flow. 
 Model - The Gemini model generates a response, which is returned to the user.
 These many parts are present as each part is responsible for completing one particular funtionality. This prevents the entire application from becoming dependent on one large block of code.
 
-4) If the model's api or limit fails, retry mechnanism has been implemented using exponential backoff. So, if the first attempt fails, then for one second the application waits then it retires, if the next attempt fails, then it retries after 2 seconds. This way maximum three retries have been implemented.This mechanism gives the API some time to recover instead of repeatedly sending requests immediately.
+4.
+ If the model's api or limit fails, retry mechnanism has been implemented using exponential backoff. So, if the first attempt fails, then for one second the application waits then it retires, if the next attempt fails, then it retries after 2 seconds. This way maximum three retries have been implemented.This mechanism gives the API some time to recover instead of repeatedly sending requests immediately.
 
-5) Only made-up or dummy employee data goes to the Gemini model. API keys are stored in the .env file, so they are not exposed in the code. Also, the employee ID is taken from the authenticated request, not from the user's message. This ensures security.
+5.
+Only made-up or dummy employee data goes to the Gemini model. API keys are stored in the .env file, so they are not exposed in the code. Also, the employee ID is taken from the authenticated request, not from the user's message. This ensures security.
 
-7) The cost and response time of every answer is tracked using token usage and duration. The application records the number of input tokens, output tokens and total tokens used by Gemini. It also records how many seconds the response takes, including the retries.
+7.
+The cost and response time of every answer is tracked using token usage and duration. The application records the number of input tokens, output tokens and total tokens used by Gemini. It also records how many seconds the response takes, including the retries.
 LangSmith helps to track the associated API cost. This helps to understand how expensive and time-consuming each response is and identify opportunities to optimise it.
 
-8) My main task was implementing the call_gemini() function in gemini_client.py. I used Kiro to understand the requirements, plan the execution implementation and generate the code requirement and then generate the code. I implemented API calls, retry handling using exponential backoff, token usage tracking and response-time measurement with the help of Kiro. After implementation, I used Kiro and manually also checked test cases to check whether everything was working correctly.
+8.
+My main task was implementing the call_gemini() function in gemini_client.py. I used Kiro to understand the requirements, plan the execution implementation and generate the code requirement and then generate the code. I implemented API calls, retry handling using exponential backoff, token usage tracking and response-time measurement with the help of Kiro. After implementation, I used Kiro and manually also checked test cases to check whether everything was working correctly.
 
 
 Module 2-
-2) Gemini doesn't answer purely based on its own knowledge. First, the system searches the company finance handbook and then it retrieves the most relevant rules. Gemini then uses those rules to frame its answer. We also validate the rule IDs mentioned in the answer against the actual search results, so it cannot show made-up references.
+2.
+Gemini doesn't answer purely based on its own knowledge. First, the system searches the company finance handbook and then it retrieves the most relevant rules. Gemini then uses those rules to frame its answer. We also validate the rule IDs mentioned in the answer against the actual search results, so it cannot show made-up references.
 
-6) The system uses vector embeddings mainly, cosine similarity and top-k search. The handbook rules and the user's questions are converted into numerical vectors. Cosine similarity then identifies the rules that are closest in meaning to the question, while top-k selects the most relevant ones. A Python set is also used to verify whether the rule IDs mentioned by Gemini actually exist in the search results.
+6.
+The system uses vector embeddings mainly, cosine similarity and top-k search. The handbook rules and the user's questions are converted into numerical vectors. Cosine similarity then identifies the rules that are closest in meaning to the question, while top-k selects the most relevant ones. A Python set is also used to verify whether the rule IDs mentioned by Gemini actually exist in the search results.
 
-7) The system tracks how many input and output tokens Gemini uses and how much time it takes to generate an answer. This helps estimate the API cost and response time. The system also searches the finance handbook and retrieves relevant rules before generating an answer. This extra search step can add a little time. LangSmith helps track the cost and performance of these requests.
+7.
+The system tracks how many input and output tokens Gemini uses and how much time it takes to generate an answer. This helps estimate the API cost and response time. The system also searches the finance handbook and retrieves relevant rules before generating an answer. This extra search step can add a little time. LangSmith helps track the cost and performance of these requests.
 
-8) In Module 2, I worked on building a handbook search system using RAG. I worked on build_index.py and handbook_search.py using Kiro. I with the help of Kiro implemented the splitting of the finance handbook into 12 individual rules, searching for relevant rules based on their meaning, and checking whether the citations generated by Gemini were genuine. I used Kiro to understand the requirements, plan the implementation and generate the code. I then ran the tests and corrected issues wherever necessary.
+8.
+In Module 2, I worked on building a handbook search system using RAG. I worked on build_index.py and handbook_search.py using Kiro. I with the help of Kiro implemented the splitting of the finance handbook into 12 individual rules, searching for relevant rules based on their meaning, and checking whether the citations generated by Gemini were genuine. I used Kiro to understand the requirements, plan the implementation and generate the code. I then ran the tests and corrected issues wherever necessary.
  
 Module 3a-
-1) The architecture is as follows: 
+1.
+The architecture is as follows: 
 Chat interface: Accepts the employee's query.
 handler.py: Handles the incoming request.
 mcp_runtime.py: Manages the connection between the application and MCP server.
@@ -70,7 +80,8 @@ finnacle_mcp_server/server.py: Contains the tools available to the application.
 get_my_expense_claims: Retrieves an employee's expense claims.
 These are all separate components because each and every component has a specific responsibility and it also makes the application easier to maintain and modify. 
 
-3) The system is not allowed to do the following-
+3.
+The system is not allowed to do the following-
 It must not allow employees to access the expense claim of another employee.
 The get_my_expense_claims tool doesn't accept employee ID as an input.
 It obtains the employee's identity through trusted request metadata (_meta).
@@ -79,24 +90,32 @@ The tool filters the CSV records using this identity.
 Example: If Karan (E017) logs in, the tool retrieves only E017's claims, even if the user asks about E012.
 This ensures employee-level data privacy.
 
-5) The project uses synthetic employee and expense-claim data.
+5.
+The project uses synthetic employee and expense-claim data.
 Expense claims are stored in data/expense_claims.csv. Employee information is stored in data/employees.csv.
 The tool retrieves the relevant employee's records and returns them in JSON format.
 The employee's identity is passed through trusted metadata, not through the user's message.
 The tool description and input schema help the model understand the available functionality.
 API keys are stored in .env and are never be exposed to the model or committed to Git.
 
-7) AI response cost depends on the number of input and output tokens, the model being used and the number of AI calls. Token usage and execution traces can be examined through the application's available monitoring. In Module 3a, I implemented the claims tool; I did not build the complete agent workflow. The tools_check.py command directly verifies the MCP tool and does not measure the cost of a complete AI-generated answer.
+7.
+AI response cost depends on the number of input and output tokens, the model being used and the number of AI calls. Token usage and execution traces can be examined through the application's available monitoring. In Module 3a, I implemented the claims tool; I did not build the complete agent workflow. The tools_check.py command directly verifies the MCP tool and does not measure the cost of a complete AI-generated answer.
 
-8) I implemented `get_my_expense_claims` in `server.py` to retrieve the employee's identity through trusted request metadata, fetch and filter their records from `expense_claims.csv`, sort claims by expense date (newest first), and return all claim details in JSON format, including an empty list when no claims are found. All this was done with the help of Kiro.
+8.
+I implemented `get_my_expense_claims` in `server.py` to retrieve the employee's identity through trusted request metadata, fetch and filter their records from `expense_claims.csv`, sort claims by expense date (newest first), and return all claim details in JSON format, including an empty list when no claims are found. All this was done with the help of Kiro.
 
 Module 3b-
-1) The chat page sends the employee's query to handler.py. It first checks the guard and then calls the agent. The agent uses LangGraph so that it can coordinate Gemini and MCP tools through model and tool nodes. These are all separate components because each and every component has a specific responsibility. Thus, this makes the application easier to maintain and modify. 
+1.
+The chat page sends the employee's query to handler.py. It first checks the guard and then calls the agent. The agent uses LangGraph so that it can coordinate Gemini and MCP tools through model and tool nodes. These are all separate components because each and every component has a specific responsibility. Thus, this makes the application easier to maintain and modify. 
 
-3) The agent must not allow one employee to access another employee's expense claims. guard.py checks the message for staff IDs and refuses requests mentioning another employee's ID before any Gemini AI call. The agent also has a limit of four AI calls per request to prevent endless loops and unnecessary costs.
+3.
+The agent must not allow one employee to access another employee's expense claims. guard.py checks the message for staff IDs and refuses requests mentioning another employee's ID before any Gemini AI call. The agent also has a limit of four AI calls per request to prevent endless loops and unnecessary costs.
 
-6) Module 3b uses a TypedDict called AgentState to maintain the conversation, tool results, token counts and activity steps. It also uses a LangGraph StateGraph with model and tool nodes connected through conditional edges. This helps manage the tool-calling loop and ensures the workflow stops after four AI calls.
+6.
+Module 3b uses a TypedDict called AgentState to maintain the conversation, tool results, token counts and activity steps. It also uses a LangGraph StateGraph with model and tool nodes connected through conditional edges. This helps manage the tool-calling loop and ensures the workflow stops after four AI calls.
 
-7) In Module 3b, a tool-based answer generally requires two AI calls: one to select the tool and another to formulate the answer. The agent tracks input, output and total tokens, while tool execution time is recorded in the activity steps. Actual cost and latency is taken from measured results in LangSmith and the evaluation report.
+7.
+In Module 3b, a tool-based answer generally requires two AI calls: one to select the tool and another to formulate the answer. The agent tracks input, output and total tokens, while tool execution time is recorded in the activity steps. Actual cost and latency is taken from measured results in LangSmith and the evaluation report.
 
-8) In Module 3b, I implemented guard.py to prevent access to other employees' claims and agent.py to manage the Gemini–MCP tool-calling workflow with the halp of Kiro. I used Kiro's G.U.I.D.E. process, reviewed all of its plans and implementation. I also personally validated the work done by Kiro using the 12 provided tests and check.py. I also maintained Git checkpoints and module notes to document the implementation and decisions.
+8.
+In Module 3b, I implemented guard.py to prevent access to other employees' claims and agent.py to manage the Gemini–MCP tool-calling workflow with the halp of Kiro. I used Kiro's G.U.I.D.E. process, reviewed all of its plans and implementation. I also personally validated the work done by Kiro using the 12 provided tests and check.py. I also maintained Git checkpoints and module notes to document the implementation and decisions.
