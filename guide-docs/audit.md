@@ -108,3 +108,10 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 
 **Decision:** Moving to Finish stage.
 
+## Finish, 2026-12-13T05:36:39Z
+**Student said:** (implicit - continuing to finish)
+
+**Done:** Staged all files. Key check found no API keys in staged files. Committed with message "Module 3a: the claims tool". Working tree clean.
+
+**Decision:** Module 3a complete. Ready for student to tag and push.
+
