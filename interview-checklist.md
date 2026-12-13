@@ -119,3 +119,17 @@ In Module 3b, a tool-based answer generally requires two AI calls: one to select
 
 8.
 In Module 3b, I implemented guard.py to prevent access to other employees' claims and agent.py to manage the Gemini–MCP tool-calling workflow with the halp of Kiro. I used Kiro's G.U.I.D.E. process, reviewed all of its plans and implementation. I also personally validated the work done by Kiro using the 12 provided tests and check.py. I also maintained Git checkpoints and module notes to document the implementation and decisions.
+
+Module 4-
+ 3.
+ The agent is not allowed to make claim decisions or to approve any claim on its own. Gemini only reads the receipt, while Python's decide_claim() applies all the rules and then makes the final decision. This has been enforced with the help of fixed rule-based checks, so even if the receipt tells the AI to approve payment, it cannot override the code.
+
+6.
+The system uses a **set data structure** to identify the duplicate claims. It stores all the earlier claims as `(vendor, date)` pairs after normalising vendor names. This allows quick lookups and avoids repeatedly checking every earlier claim, thus making the process more efficient as records grow.
+
+7.
+The cost and response time depend on the number of Gemini API calls, tokens used and tool execution time. The claim decision itself is handled by Python, so it does not require an additional AI call. LangSmith traces and evaluation results are used to report the cost and latency.
+
+8.
+I built the decide_claim() function in claim_rules.py to check meal limits, deadlines and duplicate claims with the help of Kiro. I followed the G.U.I.D.E. workflow with Kiro, clarified requirements, reviewed the implementation and tested it using the provided test cases.
+
