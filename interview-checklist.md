@@ -89,3 +89,14 @@ API keys are stored in .env and are never be exposed to the model or committed t
 7) AI response cost depends on the number of input and output tokens, the model being used and the number of AI calls. Token usage and execution traces can be examined through the application's available monitoring. In Module 3a, I implemented the claims tool; I did not build the complete agent workflow. The tools_check.py command directly verifies the MCP tool and does not measure the cost of a complete AI-generated answer.
 
 8) I implemented `get_my_expense_claims` in `server.py` to retrieve the employee's identity through trusted request metadata, fetch and filter their records from `expense_claims.csv`, sort claims by expense date (newest first), and return all claim details in JSON format, including an empty list when no claims are found. All this was done with the help of Kiro.
+
+Module 3b-
+1) The chat page sends the employee's query to handler.py. It first checks the guard and then calls the agent. The agent uses LangGraph so that it can coordinate Gemini and MCP tools through model and tool nodes. These are all separate components because each and every component has a specific responsibility. Thus, this makes the application easier to maintain and modify. 
+
+3) The agent must not allow one employee to access another employee's expense claims. guard.py checks the message for staff IDs and refuses requests mentioning another employee's ID before any Gemini AI call. The agent also has a limit of four AI calls per request to prevent endless loops and unnecessary costs.
+
+6) Module 3b uses a TypedDict called AgentState to maintain the conversation, tool results, token counts and activity steps. It also uses a LangGraph StateGraph with model and tool nodes connected through conditional edges. This helps manage the tool-calling loop and ensures the workflow stops after four AI calls.
+
+7) In Module 3b, a tool-based answer generally requires two AI calls: one to select the tool and another to formulate the answer. The agent tracks input, output and total tokens, while tool execution time is recorded in the activity steps. Actual cost and latency is taken from measured results in LangSmith and the evaluation report.
+
+8) In Module 3b, I implemented guard.py to prevent access to other employees' claims and agent.py to manage the Gemini–MCP tool-calling workflow with the halp of Kiro. I used Kiro's G.U.I.D.E. process, reviewed all of its plans and implementation. I also personally validated the work done by Kiro using the 12 provided tests and check.py. I also maintained Git checkpoints and module notes to document the implementation and decisions.
