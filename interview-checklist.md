@@ -142,3 +142,16 @@ The HMAC-SHA256 algorithm has been used to generate a signature for the approval
 
 8.
 I implemented four functions in links.py: sign(), make_token(), check_token() and record_decision() with the help of Kiro. These functions generate secure approval links, validate their signatures and expiry, and ensure that a manager's decision is recorded only once. I followed the G.U.I.D.E. process using Kiro, reviewed the generated code against the requirements and ran all the provided test cases to verify the implementation.
+
+Module6-
+1.
+This application has a chat interface connected to a server, which handles the user's request and passes it to the agent. The agent coordinates Gemini and the MCP tools, while the backend handles all the tasks like searching the handbook and processing claims. These components were kept separate so that since each has a specific responsibility, it becomes easier to maintain and test. In Module 6, evaluations and GitHub Actions was added to automatically check whether the overall application continues to work after changes.
+
+2.
+Evaluation scenarios are used to compare the application's actual behaviour against expected results. For example, a normal receipt should be approved automatically, whereas a receipt containing hidden instructions should go for manager review. Here, even hallucination rate was measured to identify unsupported or invented information. All 14 evaluation scenarios passed, with a reported hallucination rate of 0%.
+
+7.
+My module 6 evaluation report recorded 16 AI calls, 16,752 input tokens and 1,598 output tokens. The estimated cost was $0.0090, with a median latency of 3.73 seconds per case. These figures are based on recorded live execution data. The actual replay evaluation cost was ₹0 because no new Gemini API calls were made.
+
+8.
+In Module 6, I added two evaluation scenarios to evals/scenarios.yaml: receipt-normal and receipt-hidden-instruction withthe help of Kiro. I followed the G.U.I.D.E. workflow using Kiro, reviewed all requirements and implementation plan, and ensured that only the specified YAML file was modified. I then ran the tests and evaluations in replay mode. All 3 Module 6 tests, 14 evaluation scenarios and 62 project tests passed.
