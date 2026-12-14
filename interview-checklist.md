@@ -133,3 +133,12 @@ The cost and response time depend on the number of Gemini API calls, tokens used
 8.
 I built the decide_claim() function in claim_rules.py to check meal limits, deadlines and duplicate claims with the help of Kiro. I followed the G.U.I.D.E. workflow with Kiro, clarified requirements, reviewed the implementation and tested it using the provided test cases.
 
+Module 5 -
+3.
+The system isn't allowed to let any unauthorised person approve or reject claims, or allow a claim to be decided more than once. HMAC-SHA256 has been used with signed links to ensure that the approval link has not been tampered with, and check_token() validates this signature and expiry. Additionally, record_decision() uses a guarded database UPDATE so that only the first decision is recorded.
+
+6.
+The HMAC-SHA256 algorithm has been used to generate a signature for the approval token. It combines the claim details that is the payload along with a secret key, producing a signature that helps to detect any changes to the token. Conditional SQL UPDATE is also used to ensure that only the first manager decision changes the claim's status.
+
+8.
+I implemented four functions in links.py: sign(), make_token(), check_token() and record_decision() with the help of Kiro. These functions generate secure approval links, validate their signatures and expiry, and ensure that a manager's decision is recorded only once. I followed the G.U.I.D.E. process using Kiro, reviewed the generated code against the requirements and ran all the provided test cases to verify the implementation.
