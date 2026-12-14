@@ -119,3 +119,11 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Implemented all four functions in `links.py`: `sign()`, `make_token()`, `check_token()`, `record_decision()`. All tests pass: 9/9 Module 5 tests, 59/59 total tests, 9/9 check.py items. Integration tests confirm approval workflow works with tamper-proof links and "first click wins" enforcement.
 
 **Decision:** Code and test run complete. Moving to Finish stage - updating guide state, staging files, checking for keys, then committing.
+
+
+## Finish, 2026-12-14T05:23:06Z
+**Student said:** (commit request)
+
+**Done:** Updated guide-state.md and audit.md. Staged all files with `git add -A`. Ran key check: `git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_"` - no keys found (exit code 1, no matches). Staged files: 7 new guide-docs files and 1 modified `links.py`. Committed with message "Module 5: the manager decides" (commit d74a0a3). Working tree clean.
+
+**Decision:** Module 5 complete.
